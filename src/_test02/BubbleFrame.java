@@ -1,0 +1,88 @@
+package _test02;
+
+import javax.swing.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
+public class BubbleFrame extends JFrame {
+
+    private JLabel backgroundMap;
+    private Player player;
+
+    public BubbleFrame() {
+        initData();
+        setInitLayout();
+        addEventListener();
+    }
+
+    // 데이터 초기화
+    private void initData() {
+        setTitle("버블버블");
+        setSize(1000, 640);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // 배경 이미지
+        backgroundMap = new JLabel(new ImageIcon("images/backgroundMap.png"));
+        // 루트 패널에 JLabel 설정
+        setContentPane(backgroundMap);
+
+        // 합성관계인 플레이어 객체 생성
+        player = new Player();
+    }
+
+    // 레이아웃 초기화
+    private void setInitLayout() {
+        // 좌표기반
+        setLayout(null);
+        // 창 크기조절 금지
+        setResizable(false);
+        // JFrame을 화면 가운데 배치
+        setLocationRelativeTo(null);
+
+        // 플레이어 설정
+        add(player);
+
+        // 표시
+        setVisible(true);
+    }
+
+    // 리스너 초기화
+    private void addEventListener() {
+
+        // 키보드 이벤트를 프레임에 설정
+        addKeyListener(new KeyAdapter() {
+
+            @Override
+            public void keyPressed(KeyEvent e) {
+                int keyCode = e.getKeyCode();
+                System.out.println("keyCode : " + keyCode);
+
+                switch (keyCode) {
+                    case KeyEvent.VK_LEFT:
+                        player.left();
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        player.right();
+                        break;
+                    case KeyEvent.VK_UP:
+                        player.up();
+                        break;
+                }
+
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e) {
+
+            }
+
+        });
+
+    }
+
+    // 테스트 코드 작성
+    public static void main(String[] args) {
+        new BubbleFrame();
+    }
+
+}
