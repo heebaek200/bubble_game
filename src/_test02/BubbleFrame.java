@@ -55,7 +55,7 @@ public class BubbleFrame extends JFrame {
             @Override
             public void keyPressed(KeyEvent e) {
                 int keyCode = e.getKeyCode();
-                System.out.println("keyCode : " + keyCode);
+                System.out.println("keyPressed : " + keyCode);
 
                 switch (keyCode) {
                     case KeyEvent.VK_LEFT:
@@ -73,7 +73,22 @@ public class BubbleFrame extends JFrame {
 
             @Override
             public void keyReleased(KeyEvent e) {
+                int keyCode = e.getKeyCode();
+                System.out.println("keyReleased : " + keyCode);
 
+                switch (keyCode) {
+                    case KeyEvent.VK_LEFT:
+                        // 왼쪽으로 가고 있다가 방향키를 떼면 스레드의 반복을 멈추기
+                        player.setLeft(false);
+                        break;
+                    case KeyEvent.VK_RIGHT:
+                        // 오른쪽으로 가고 있다가 방향키를 떼면 스레드의 반복을 멈추기
+                        player.setRight(false);
+                        break;
+                    case KeyEvent.VK_UP:
+
+                        break;
+                }
             }
 
         });
