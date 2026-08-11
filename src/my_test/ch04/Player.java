@@ -29,6 +29,9 @@ public class Player extends JLabel implements Moveable {
     private boolean up;
     private boolean down;
 
+    // 플레이어의 바라봄 상태
+    private boolean lookRight;
+
     // 플레이어의 벽 충돌 상태
     @Setter
     private boolean leftWallCrash;
@@ -60,12 +63,14 @@ public class Player extends JLabel implements Moveable {
         setLocation(x, y);
         // 오른쪽으로 바라보기
         setIcon(playerR);
+        lookRight = true;
     }
 
     @Override
     public void left() {
         left = true;
         setIcon(playerL);
+        lookRight = false;
 
         // 스레드로 스무스한 움직임
         new Thread(() -> {
@@ -86,6 +91,7 @@ public class Player extends JLabel implements Moveable {
     public void right() {
         right = true;
         setIcon(playerR);
+        lookRight = true;
 
         // 스레드로 스무스한 움직임
         new Thread(() -> {
@@ -149,7 +155,7 @@ public class Player extends JLabel implements Moveable {
 
     // 물방울 발사
     public void fireBubble(BubbleFrame frame) {
-        Bubble bubble = new Bubble(this);
+        Bubble bubble = new Bubble(this, frame);
         frame.add(bubble);
     }
 
