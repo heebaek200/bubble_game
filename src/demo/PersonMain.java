@@ -1,5 +1,7 @@
 package demo;
 
+import java.util.Arrays;
+
 public class PersonMain {
 
     public static void main(String[] args) {
@@ -7,6 +9,8 @@ public class PersonMain {
         System.out.println(person.getAge());
         person.setName("이순신");
         System.out.println(person.toString());
+
+
     }
 
 }

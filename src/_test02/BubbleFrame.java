@@ -59,15 +59,30 @@ public class BubbleFrame extends JFrame {
 
                 switch (keyCode) {
                     case KeyEvent.VK_LEFT:
-                        player.left();
+
+                        // 이미 왼쪽으로 이동 중이면 무시 (스레드 중복 생성 방지)
+                        if (!player.isLeft()) {
+                            player.left();
+                        }
+
                         break;
                     case KeyEvent.VK_RIGHT:
-                        player.right();
+
+                        if (!player.isRight()) {
+                            player.right();
+                        }
+
                         break;
                     case KeyEvent.VK_UP:
-                        player.up();
+
+                        // 점프 중이거나 낙하 중이면 무시 (이중 점프 방지)
+                        if (!player.isUp() && !player.isDown()) {
+                            player.up();
+                        }
+
                         break;
                 }
+
 
             }
 
